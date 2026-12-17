@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"village","runtimeExecutable":"powershell","runtimeArgs":["-NoProfile","-ExecutionPolicy","Bypass","-File","C:\\project\\energy\\.claude\\serve.ps1","-Root","C:\\project\\energy"],"port":8123}]}
