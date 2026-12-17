@@ -189,8 +189,8 @@
     },
     card: function () {
       return frame('card', '결과 카드가 완성됐어요',
-        '<p class="lead">이미지로 저장해서 선생님이 알려 준 곳에 올려 주세요.</p><div class="card-view"><img id="card-img" alt="나의 예상, 실험 결과, 나의 설명이 담긴 결과 카드"></div>' +
-        '<p role="status" id="card-msg" class="note"></p><div class="row end">' + btn('edit', '설명 고치기', 'quiet') + '<span id="share-slot"></span>' + btn('download', '이미지 저장', 'main', 'disabled') + btn('home', '마을 보러 가기', 'main') + '</div>');
+        '<p class="lead">이미지로 저장해서 선생님이 알려 준 곳에 올려 주세요.</p><div class="card-view"><img id="card-img" hidden alt="나의 예상, 실험 결과, 나의 설명이 담긴 결과 카드"></div>' +
+        '<p role="status" id="card-msg" class="note">카드를 그리고 있어요. 잠시만 기다려 주세요.</p><div class="row end">' + btn('edit', '설명 고치기', 'quiet') + '<span id="share-slot"></span>' + btn('download', '이미지 저장', 'main', 'disabled') + btn('home', '마을 보러 가기', 'main') + '</div>');
     }
   };
 
@@ -254,7 +254,8 @@
       if (!document.body.contains(img)) return; // 그사이 다른 화면으로 옮긴 경우
       if (!blob) { document.getElementById('card-msg').textContent = '이미지를 만들지 못했어요. 마을로 갔다가 다시 열어 주세요.'; return; }
       if (cardUrl) URL.revokeObjectURL(cardUrl);
-      cardBlob = blob; cardUrl = URL.createObjectURL(blob); img.src = cardUrl;
+      cardBlob = blob; cardUrl = URL.createObjectURL(blob); img.src = cardUrl; img.hidden = false;
+      document.getElementById('card-msg').textContent = '';
       app.querySelector('[data-act="download"]').disabled = false;
       if (navigator.canShare && navigator.canShare({ files: [cardFile()] })) document.getElementById('share-slot').innerHTML = btn('share', '공유하기', 'quiet');
     }, 'image/png');

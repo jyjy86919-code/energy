@@ -139,7 +139,8 @@ td .bars i { width: 7px; }
 .notebook { background: var(--teal-soft); border-radius: 12px; padding: 18px; }
 .notebook ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .starters { display: flex; gap: 8px; flex-wrap: wrap; }
-.card-view img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
+.card-view img[hidden] { display: none; }
+.card-view img:not([hidden]) { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
 
 dialog { border: 0; border-radius: 14px; padding: 26px; width: min(540px, calc(100vw - 32px)); color: var(--ink); }
 dialog::backdrop { background: rgb(17 32 52 / .6); }
