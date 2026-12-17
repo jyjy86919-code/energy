@@ -65,7 +65,59 @@ window.VILLAGE = (function () {
     }).join('') + '</svg>';
   }
 
-  function markup(station) {
+  // ---------- 실험을 마치면 생기는 것 ----------
+  // 앞면(왼쪽)과 옆면(오른쪽)이 보이는 건물. (x, y)는 앞면과 옆면이 만나는 아래쪽 모서리이다.
+  function hut(x, y, a, b, h, roof, id) {
+    var sl = a * 0.1, sr = b * 0.42, r = h * 0.62, o = 9;
+    function pt(dx, dy) { return (x + dx).toFixed(1) + ' ' + (y + dy).toFixed(1); }
+    var px = b / 2, py = -h - sr / 2 - r;
+    return '<defs><linearGradient id="' + id + 'w" x2="0" y2="1"><stop offset="0" stop-color="#fbf0d8"/><stop offset="1" stop-color="#ead4ac"/></linearGradient><linearGradient id="' + id + 'r" x2="0" y2="1"><stop offset="0" stop-color="' + roof[0] + '"/><stop offset="1" stop-color="' + roof[1] + '"/></linearGradient></defs>' +
+      '<ellipse cx="' + (x + 8) + '" cy="' + (y - 6) + '" rx="' + (a + b) * 0.62 + '" ry="26" fill="#1e3c0a" opacity=".28"/>' +
+      '<path d="M' + pt(0, 0) + 'L' + pt(-a, -sl) + 'V' + (y - sl - h) + 'L' + pt(0, -h) + 'Z" fill="url(#' + id + 'w)"/>' +
+      '<path d="M' + pt(0, 0) + 'L' + pt(b, -sr) + 'V' + (y - sr - h) + 'L' + pt(px, py) + 'L' + pt(0, -h) + 'Z" fill="#dcc396"/>' +
+      '<path d="M' + pt(-o * 0.4, -h + o) + 'L' + pt(-a - o, -sl - h + o * 0.6) + 'L' + pt(px - a - o, py - sl - 3) + 'L' + pt(px, py - 5) + 'Z" fill="url(#' + id + 'r)"/>' +
+      [0.2, 0.4, 0.6, 0.8].map(function (k) { return '<path d="M' + pt(-a * k, -sl * k - h + o * 0.8) + 'L' + pt(px - a * k, py - sl * k - 3) + '" stroke="#000" stroke-opacity=".13" stroke-width="3"/>'; }).join('') +
+      '<path d="M' + pt(-o * 0.4, -h + o) + 'L' + pt(px, py - 5) + 'L' + pt(b + o, -sr - h + o * 0.4) + '" fill="none" stroke="' + roof[1] + '" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  function board(x, y, w, s) {
+    return '<rect x="' + (x - w / 2) + '" y="' + (y - 17) + '" width="' + w + '" height="26" rx="6" fill="#fff" stroke="#c9a86a" stroke-width="2.5"/><text x="' + x + '" y="' + (y + 3) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#1d3557">' + s + '</text>';
+  }
+  function storeArt() {
+    var s = '<svg viewBox="0 0 400 230">' + hut(126, 178, 108, 50, 74, ['#3fb0a4', '#1f7f78'], 'va');
+    s += '<path d="M44 170V120l54 5v50Z" fill="#a96f3c"/><path d="M44 137l54 5M44 153l54 5M71 122v50" stroke="#7d4d24" stroke-width="3"/>' + board(72, 110, 98, '자원 창고');
+    // 창고 앞의 통나무와 상자
+    s += '<g stroke="#7b4d25" stroke-width="2"><path d="M128 204h44v14h-44ZM134 191h36v13h-36Z" fill="#9c6633"/><circle cx="128" cy="211" r="8" fill="#ecc78d"/><circle cx="135" cy="197" r="7.5" fill="#ecc78d"/></g><path d="M24 182l28 4v24l-28-4Z" fill="#d9a05b"/><path d="M52 186l15-6v23l-15 7Z" fill="#b87d3c"/><path d="M24 182l15-6 28 4-15 6Z" fill="#f0c283"/>';
+    s += hut(320, 178, 112, 48, 74, ['#a5cf4a', '#6b9a26'], 'vb');
+    s += '<path d="M224 168V122l38 4v45Z" fill="#4a7f86"/><path d="M231 162v-32l25 3v33Z" fill="#a9dbe2"/>' + board(264, 110, 112, '재활용 센터');
+    s += '<g transform="translate(292 146)" fill="none" stroke="#2f8f4e" stroke-width="5">' + [0, 120, 240].map(function (d) { return '<g transform="rotate(' + d + ')"><path d="M-8-12A14 14 0 0 1 11-9"/><path d="M4-11l8 3 3-9" stroke-linejoin="round"/></g>'; }).join('') + '</g>';
+    s += [['#3b8fd4', '#2468a3', 216], ['#f0b92e', '#c48d10', 250], ['#e0583f', '#ab3623', 284]].map(function (c) {
+      return '<path d="M' + c[2] + ' 190h24l-3 27h-18Z" fill="' + c[0] + '"/><rect x="' + (c[2] - 2) + '" y="184" width="28" height="8" rx="3" fill="' + c[1] + '"/><rect x="' + (c[2] + 8) + '" y="197" width="8" height="8" rx="2" fill="#fff"/>';
+    }).join('');
+    return s + '</svg>';
+  }
+  function parkArt() {
+    return '<svg viewBox="0 0 260 200"><defs><linearGradient id="vp" x2="0" y2="1"><stop offset="0" stop-color="#f4ead6"/><stop offset="1" stop-color="#c8b28a"/></linearGradient><linearGradient id="vq" x2="1"><stop offset="0" stop-color="#5cc3e6"/><stop offset="1" stop-color="#2a93c2"/></linearGradient></defs>' +
+      '<ellipse cx="134" cy="152" rx="120" ry="42" fill="#1e3c0a" opacity=".22"/><ellipse cx="130" cy="146" rx="118" ry="42" fill="#efdcb9"/><path d="M58 128v16c0 14 32 26 72 26s72-12 72-26v-16Z" fill="url(#vp)"/><ellipse cx="130" cy="128" rx="72" ry="25" fill="#fbf3e2"/><ellipse cx="130" cy="128" rx="61" ry="19" fill="url(#vq)"/>' +
+      '<path d="M122 128l3-40h10l3 40Z" fill="#e4d3b0"/><ellipse cx="130" cy="88" rx="26" ry="8" fill="#fbf3e2"/><ellipse cx="130" cy="86" rx="20" ry="5" fill="#49b4da"/>' +
+      '<g class="v-jet" fill="none" stroke="#eefbff" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 7"><path d="M130 84V52q-3-12-16-6-16 10-22 70"/><path d="M130 84V52q3-12 16-6 16 10 22 70"/><path d="M130 84V50q-2-10-8-4-9 12-11 80"/><path d="M130 84V50q2-10 8-4 9 12 11 80"/></g>' +
+      // 깃발 줄
+      '<path d="M14 150V40M246 150V40" stroke="#b27c3d" stroke-width="6" stroke-linecap="round"/><path d="M14 44Q130 2 246 44" fill="none" stroke="#7d5a33" stroke-width="2"/>' +
+      [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { var k = (i + 0.6) / 9.2, x = 14 + 232 * k, y = 44 - 84 * k * (1 - k); return '<path d="M' + (x - 8) + ' ' + y + 'h17l-8 18Z" fill="' + ['#e2603f', '#ffc93a', '#2f9e8f', '#3b8fd4'][i % 4] + '"/>'; }).join('') + '</svg>';
+  }
+  function balloonArt() {
+    return '<svg viewBox="0 0 120 170"><path d="M60 6c34 0 52 24 52 50 0 28-24 46-38 64H46C32 102 8 84 8 56 8 30 26 6 60 6Z" fill="#f2694a"/><path d="M60 6c14 0 24 22 24 50 0 28-10 46-16 64H52c-6-18-16-36-16-64C36 28 46 6 60 6Z" fill="#ffd45c"/><path d="M60 6c5 0 9 22 9 50s-4 46-6 64h-6c-2-18-6-36-6-64S55 6 60 6Z" fill="#f2694a"/><ellipse cx="34" cy="40" rx="9" ry="16" fill="#fff" opacity=".35"/><path d="M48 120l3 20M72 120l-3 20" stroke="#6e4a26" stroke-width="2.5"/><path d="M46 140h28l-3 20H49Z" fill="#a96f3c"/><path d="M46 140h28v6H46Z" fill="#d39a5c"/></svg>';
+  }
+  function plantArt(smoke) {
+    return '<svg viewBox="0 0 330 220">' + hut(214, 196, 168, 62, 66, ['#8496a3', '#566874'], 'vf') + '<path d="M92 88l6-78h28l7 86Z" fill="#e8ded0"/><path d="M96 34l1-17h30l2 17Z" fill="#d9573f"/><path d="M158 92l6-70h26l7 76Z" fill="#d6cab8"/><path d="M161 44l1-15h29l1 15Z" fill="#d9573f"/>' +
+      [66, 102, 138].map(function (x) { return '<path d="M' + x + ' ' + (150 + (x - 66) * 0.1) + 'l24 3v18l-24-3Z" fill="#ffd864" stroke="#9a7a3a" stroke-width="2"/>'; }).join('') + board(124, 140, 110, '화력 발전소') +
+      (smoke ? '<g class="v-smoke" fill="#8b959c" opacity=".8"><circle cx="114" cy="4" r="13"/><circle cx="132" cy="-14" r="18"/><circle cx="158" cy="-30" r="23"/><circle cx="178" cy="16" r="12"/><circle cx="198" cy="0" r="17"/><circle cx="224" cy="-14" r="22"/></g>' : '') + '</svg>';
+  }
+  var LAMPS = [[500, 470], [740, 650], [1120, 640], [1255, 470], [1085, 800]];
+  // 학교 그림(1210 x 515) 안의 창문
+  var SCHOOL = [[105, 194, 78, 55], [208, 201, 83, 55], [313, 204, 85, 57], [452, 184, 196, 65], [105, 300, 78, 55], [208, 306, 83, 58], [313, 312, 85, 55], [718, 221, 88, 58], [830, 226, 88, 58], [943, 231, 88, 60], [718, 332, 88, 58], [830, 339, 88, 60], [455, 319, 188, 100]];
+
+  function markup(station, parts, lab) {
+    var got = function (n) { return parts.indexOf(n) >= 0; };
     var has = function (m) { return station === m || station === 'mix'; };
     var s = '<img class="v-base" src="' + IMG + 'village_base.jpg" alt=""><canvas class="v-water"></canvas><div class="v-shade"><i></i><i></i></div>';
     if (has('solar')) s += box(590, 112, 344, 200, 'v-station v-solar', img('solar_panel.png') + glintArt());
@@ -76,19 +128,32 @@ window.VILLAGE = (function () {
         '<span class="v-rotor" style="width:' + r / w * 100 + '%;height:' + r / h * 100 + '%;left:' + (0.4 - r / w / 2) * 100 + '%;top:' + (0.085 - r / h / 2) * 100 + '%">' + img('wind_rotor.png') + '</span>');
     });
     HOUSES.forEach(function (p) { var h = p[2] * 625 / 752; s += box(p[0] - p[2] / 2, p[1] - h, p[2], h, 'v-house', img('house_basic.png')); });
+    if (got('1')) s += box(528, 356, 348, 200, 'v-station" data-part="1', storeArt());
+    if (got('3')) {
+      s += box(884, 402, 270, 115, 'v-station v-school" data-part="3', img('school.png'));
+      LAMPS.forEach(function (p) { s += box(p[0] - 12, p[1] - 84, 24, 88, 'v-station" data-part="3', '<svg viewBox="0 0 24 88"><ellipse cx="13" cy="84" rx="11" ry="4" fill="#1e3c0a" opacity=".35"/><path d="M12 84V20" stroke="#3c5564" stroke-width="4"/><path d="M4 20l3-14h10l3 14Z" fill="#fff6cf" stroke="#3c5564" stroke-width="2.5"/><path d="M2 7L12 1l10 6Z" fill="#3c5564"/></svg>'); });
+    }
+    if (got('4')) s += box(1395, 400, 220, 169, 'v-station" data-part="4', parkArt()) + box(1010, 24, 92, 130, 'v-station" data-part="4', '<div class="v-float">' + balloonArt() + '</div>');
+    if (lab && lab.fossil) s += box(640, 742, 210, 140, 'v-plant', plantArt(lab.smoke));
     s += '<div class="v-cloudy"></div><div class="v-night"></div><div class="v-lights">';
     HOUSES.forEach(function (p) { var h = p[2] * 625 / 752; s += box(p[0] - p[2] / 2, p[1] - h, p[2], h, '', windowsArt()); });
+    if (got('3')) {
+      s += box(884, 402, 270, 115, '', '<svg viewBox="0 0 1210 515">' + SCHOOL.map(function (q) { return '<rect x="' + q[0] + '" y="' + q[1] + '" width="' + q[2] + '" height="' + q[3] + '" fill="#ffdf7a"/><path d="M' + (q[0] + q[2] / 2) + ' ' + q[1] + 'v' + q[3] + '" stroke="#c99a45" stroke-width="5"/>'; }).join('') + '</svg>');
+      LAMPS.forEach(function (p) { s += box(p[0] - 45, p[1] - 115, 90, 90, '', '<div class="v-lamp"></div>'); });
+    }
     if (has('water')) s += box(DAM[0], DAM[1], DAM[2], DAM[3], '', '<svg viewBox="0 0 1661 947"><path d="M1226 598L1286 603V692L1226 686ZM1398 608L1457 607V703L1398 697ZM1509 600L1536 592V680L1509 689ZM1549 572L1579 563V648L1549 658Z" fill="#ffd864"/></svg>');
     return s + '</div><canvas class="v-fx"></canvas>';
   }
 
-  // opts: { station, motion, build, label(el), caption(el) }
+  // opts: { station, parts, motion, build(새로 생긴 것), label(el), caption(el), lab(실험 ④의 화면 상태) }
   function mount(root, opts) {
-    var station = opts.station, motion = opts.motion, dead = false, raf = 0, last = 0;
-    var clock = 0, cycle = 0, time = 1, w = WEATHER[0], out = outputs(1, w), fixed = false;
-    root.innerHTML = markup(station);
+    var lab = opts.lab, parts = opts.parts || [], station = lab ? lab.station : opts.station, motion = opts.motion, dead = false, raf = 0, last = 0;
+    var clock = 0, cycle = 0, time = 1, w = WEATHER[0], out, fixed = !!lab;
+    if (lab) w = WEATHER.filter(function (x) { return x.id === lab.weather; })[0];
+    out = outputs(1, w);
+    root.innerHTML = markup(station, parts, lab);
     root.setAttribute('role', 'img');
-    root.setAttribute('aria-label', '에너지 마을. ' + (station ? '발전소와 집 세 채가 있어요.' : '집 세 채가 있고 아직 발전소가 없어요.'));
+    root.setAttribute('aria-label', '에너지 마을. ' + (station ? '발전소와 집 세 채가 있어요.' : '집 세 채가 있고 아직 발전소가 없어요.') + [['1', ' 자원 창고와 재활용 센터가 있어요.'], ['3', ' 학교와 LED 가로등이 있어요.'], ['4', ' 분수 공원이 있어요.']].map(function (p) { return parts.indexOf(p[0]) >= 0 ? p[1] : ''; }).join(''));
     var water = root.querySelector('.v-water'), fx = root.querySelector('.v-fx');
     [water, fx].forEach(function (c) { c.width = W * K; c.height = H * K; });
     var wg = water.getContext('2d'), fg = fx.getContext('2d');
@@ -103,6 +168,7 @@ window.VILLAGE = (function () {
     function apply() {
       out = outputs(time, w);
       var power = !station ? 0 : station === 'mix' ? out.solar + out.wind + out.water : out[station];
+      if (lab) power = lab.lit ? 1 : 0;
       root.dataset.time = time ? 'day' : 'night';
       root.dataset.weather = w.id;
       root.dataset.power = power > 0 ? 'on' : 'off';
@@ -204,7 +270,7 @@ window.VILLAGE = (function () {
     root.classList.toggle('v-still', !motion);
     apply();
     if (motion) {
-      if (opts.build) [].forEach.call(root.querySelectorAll('.v-station'), function (el, i) {
+      if (opts.build) [].filter.call(root.querySelectorAll('.v-station'), function (el) { return opts.build.indexOf(el.dataset.part || 'station') >= 0; }).forEach(function (el, i) {
         el.animate([
           { opacity: 0, transform: 'translateY(-30%) scale(.7)' }, { opacity: 1, transform: 'translateY(0) scale(1.06, .94)', offset: 0.65 },
           { transform: 'translateY(-4%) scale(.98, 1.03)', offset: 0.82 }, { opacity: 1, transform: 'none' }

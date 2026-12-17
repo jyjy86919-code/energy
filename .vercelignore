@@ -1,0 +1,5 @@
+# 앱 실행에 필요 없는 파일은 웹에 배포하지 않는다
+/.claude
+/PRD.md
+/images/*
+!/images/app
