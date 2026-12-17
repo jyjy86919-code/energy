@@ -113,6 +113,7 @@ window.VILLAGE = (function () {
       (smoke ? '<g class="v-smoke" fill="#8b959c" opacity=".8"><circle cx="114" cy="4" r="13"/><circle cx="132" cy="-14" r="18"/><circle cx="158" cy="-30" r="23"/><circle cx="178" cy="16" r="12"/><circle cx="198" cy="0" r="17"/><circle cx="224" cy="-14" r="22"/></g>' : '') + '</svg>';
   }
   var LAMPS = [[500, 470], [740, 650], [1120, 640], [1255, 470], [1085, 800]];
+  var SCHOOL_AT = [868, 346, 330, 140]; // 학교의 자리와 크기
   // 학교 그림(1210 x 515) 안의 창문
   var SCHOOL = [[105, 194, 78, 55], [208, 201, 83, 55], [313, 204, 85, 57], [452, 184, 196, 65], [105, 300, 78, 55], [208, 306, 83, 58], [313, 312, 85, 55], [718, 221, 88, 58], [830, 226, 88, 58], [943, 231, 88, 60], [718, 332, 88, 58], [830, 339, 88, 60], [455, 319, 188, 100]];
 
@@ -130,7 +131,7 @@ window.VILLAGE = (function () {
     HOUSES.forEach(function (p) { var h = p[2] * 625 / 752; s += box(p[0] - p[2] / 2, p[1] - h, p[2], h, 'v-house', img('house_basic.png')); });
     if (got('1')) s += box(528, 356, 348, 200, 'v-station" data-part="1', storeArt());
     if (got('3')) {
-      s += box(884, 402, 270, 115, 'v-station v-school" data-part="3', img('school.png'));
+      s += box(SCHOOL_AT[0], SCHOOL_AT[1], SCHOOL_AT[2], SCHOOL_AT[3], 'v-station v-school" data-part="3', img('school.png'));
       LAMPS.forEach(function (p) { s += box(p[0] - 12, p[1] - 84, 24, 88, 'v-station" data-part="3', '<svg viewBox="0 0 24 88"><ellipse cx="13" cy="84" rx="11" ry="4" fill="#1e3c0a" opacity=".35"/><path d="M12 84V20" stroke="#3c5564" stroke-width="4"/><path d="M4 20l3-14h10l3 14Z" fill="#fff6cf" stroke="#3c5564" stroke-width="2.5"/><path d="M2 7L12 1l10 6Z" fill="#3c5564"/></svg>'); });
     }
     if (got('4')) s += box(1395, 400, 220, 169, 'v-station" data-part="4', parkArt()) + box(1010, 24, 92, 130, 'v-station" data-part="4', '<div class="v-float">' + balloonArt() + '</div>');
@@ -138,7 +139,7 @@ window.VILLAGE = (function () {
     s += '<div class="v-cloudy"></div><div class="v-night"></div><div class="v-lights">';
     HOUSES.forEach(function (p) { var h = p[2] * 625 / 752; s += box(p[0] - p[2] / 2, p[1] - h, p[2], h, '', windowsArt()); });
     if (got('3')) {
-      s += box(884, 402, 270, 115, '', '<svg viewBox="0 0 1210 515">' + SCHOOL.map(function (q) { return '<rect x="' + q[0] + '" y="' + q[1] + '" width="' + q[2] + '" height="' + q[3] + '" fill="#ffdf7a"/><path d="M' + (q[0] + q[2] / 2) + ' ' + q[1] + 'v' + q[3] + '" stroke="#c99a45" stroke-width="5"/>'; }).join('') + '</svg>');
+      s += box(SCHOOL_AT[0], SCHOOL_AT[1], SCHOOL_AT[2], SCHOOL_AT[3], '', '<svg viewBox="0 0 1210 515">' + SCHOOL.map(function (q) { return '<rect x="' + q[0] + '" y="' + q[1] + '" width="' + q[2] + '" height="' + q[3] + '" fill="#ffdf7a"/><path d="M' + (q[0] + q[2] / 2) + ' ' + q[1] + 'v' + q[3] + '" stroke="#c99a45" stroke-width="5"/>'; }).join('') + '</svg>');
       LAMPS.forEach(function (p) { s += box(p[0] - 45, p[1] - 115, 90, 90, '', '<div class="v-lamp"></div>'); });
     }
     if (has('water')) s += box(DAM[0], DAM[1], DAM[2], DAM[3], '', '<svg viewBox="0 0 1661 947"><path d="M1226 598L1286 603V692L1226 686ZM1398 608L1457 607V703L1398 697ZM1509 600L1536 592V680L1509 689ZM1549 572L1579 563V648L1549 658Z" fill="#ffd864"/></svg>');
