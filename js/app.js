@@ -202,7 +202,7 @@
 
   function makeCard() {
     var e = state.exp2;
-    var cv = CARD.draw({ nick: state.nick, date: e.date, pred: e.pred, reason: e.reason, records: e.records, choice: e.choice, explain: e.explain });
+    var cv = CARD.draw({ nick: state.nick, date: e.date, pred: e.pred, reason: e.reason, judge: e.judge, records: e.records, choice: e.choice, explain: e.explain });
     cardBlob = null;
     cv.toBlob(function (blob) {
       var img = document.getElementById('card-img');
